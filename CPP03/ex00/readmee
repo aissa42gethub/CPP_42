@@ -1,0 +1,117 @@
+
+/*
+| Benefit           | Meaning                                 |
+| ----------------- | --------------------------------------- |
+| **Reusability**   | Avoid copying code                      |
+| **Organization**  | Classes form meaningful hierarchies     |
+| **Extensibility** | Add new features easily                 |
+| **Polymorphism**  | Write flexible code using base pointers |
+| **Maintenance**   | Fix/modify once, update everywhere      |
+
+
+////////////////////////////
+inherited:
+
+All non-private data members (become part of the derived object's memory)
+
+All functions (methods)
+
+All public/protected constructors? → No, constructors are not inherited
+
+Destructor? → Yes, called in chain
+
+
+///////////////////////////////////////
+
+Not inherited:
+
+Constructors
+
+Assignment operators (can be invoked but not inherited)
+
+Private members (exist, but not directly accessible)
+
+Friend functions
+
+//////////////////////////////////////////////////
+
+A) Destructor (~Class)
+
+Runs first.
+
+Closes files
+
+Unlocks mutexes
+
+Releases memory owned by the object (via delete or smart pointers)
+
+Disconnects from network
+
+Frees buffers
+
+Logs messages
+
+Cancels timers
+
+Destroys member objects
+
+
+
+//////////////////////////////////////////////////////////
+
+
+Why NOT call base destructor first?
+
+If you destroy the base part first, the derived part becomes invalid, because:
+
+The base constructor built part of the object
+
+The derived destructor may still need that base data to finish cleanup
+
+If the base destructor runs first:
+
+Base members (files, sockets, memory buffers) get closed
+
+Base state gets wiped
+
+Derived destructor now tries to use the wiped state → undefined behavior
+
+
+_-_-_-_ very good example 
+
+class Base {
+public:
+    int* buffer;  <------------------- buffer  in the base 
+    ~Base() { delete[] buffer; }
+};
+
+class Derived : public Base { <-------------- using the buffer in the derived class 
+public:
+    ~Derived() { 
+        buffer[0] = 10;   // we trying to free the first slot 
+    }
+};
+
+
+//////////////////////////////////////////////////////////////
+
+When using the virtual inheritance : 
+
+Ambiguity disappears
+No duplicated members
+Constructor of A is called only once
+With virtual inheritance, the most derived class (D) is responsible for constructing A, not B or C
+
+using virtual functions allow us to override methods in the derived classes that was inherited form the 
+base class 
+WHEN using the virtual keyword infront of the a function we basicall telling the compiler hey generate
+a vtable for this function so if its overiden you can point to correct function  */
+
+
+// FOR THE LAST MAKEFILE -> -Wshadow
+/* Shadowing happens when a variable in a smaller scope hides 
+another with the same name in an outer scope, which can cause confusion or mistakes 
+to prevent this you can use :
+1- _name the _  like for  diffrent naming 
+2- this-> : even if the names are the same this is gonna figure out which one we are reffreing to 
+*/
