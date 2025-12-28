@@ -1,55 +1,37 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   megaphone.cpp                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aaissa <aaissa@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/26 16:23:16 by aaissa            #+#    #+#             */
+/*   Updated: 2025/11/26 16:28:34 by aaissa           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include <iostream>
-#include <string>
 
-int get_len(char *str)
+char	*str_to_upper(char *str)
 {
-    int len = 0;
-    while(str[len])
-        len++;
-    return (len);
-}
+	int		i;
 
-
-char* to_upper_case(char* low_str, int len)
-{
-    int i = 0;
-    char* output = new char[len + 1];
-
-    while (i < len)
+	i = 0;
+	while (str[i])
     {
-        if (low_str[i] >= 'a' && low_str[i] <= 'z')
-            output[i] = low_str[i] - ('a' - 'A');
-        else
-            output[i] = low_str[i];
+        str[i] = toupper(str[i]);
         i++;
     }
-
-    output[len] = '\0';
-    return output;
+	return (str);
 }
 
-
-int main(int ac, char **av)
+int		main(int ac, char **av)
 {
-    if(ac < 2)
-        std::cout << "* LOUD AND UNBEARABLE FEEDBACK NOISE *" << std::endl;
-    else
-    {
-        int i = 1;
-        int len = 0;
-        
-        while(i <= ac - 1)
-        {
-            len = get_len(av[i]);
-            char* res = new char[len];
-            
-            res = to_upper_case(av[i], len);
-            std::cout << res;
-            if(i == ac - 1)
-                std::cout << std::endl;
-            delete(res);
-            i++;
-        }
-    }
-
+	if (ac == 1)
+		std::cout << "* LOUD AND UNBEARABLE FEEDBACK NOISE *";
+	else
+		while (*++av)
+			std::cout << str_to_upper(*av) << " ";
+	std::cout << "\n";
+	return(0);
 }
