@@ -6,7 +6,6 @@
 # include <iterator>
 # include <iostream>
 # include <list>
-# include "MutantStack.tpp"
 
 template <typename T>
 
@@ -28,5 +27,10 @@ class MutantStack : public std::stack<T> {
 		const_iterator end() const;
 };
 
+# include "MutantStack.tpp" 
+// hi ai can you unsewer me here 
+// i need you to explain why we use this long line just to declare the iterator 
+// so container_type  
 
+// 
 #endif

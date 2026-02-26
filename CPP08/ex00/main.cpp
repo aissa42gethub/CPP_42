@@ -35,7 +35,7 @@ int main()
     
     std::cout << std::endl;
     std::cout << "================================" << std::endl;
-    std::cout << "Testing using vector" << std::endl;
+    std::cout << "Testing using list" << std::endl;
     std::cout << "================================" << std::endl;
     std::cout << std::endl;
 
