@@ -3,8 +3,8 @@
 
 int main(int ac, char **av)
 {
-    if (ac < 2) {
-        std::cerr << "Arguments needed! (positive integers)" << std::endl;
+    if (ac <= 2) {
+        std::cerr << "Arguments needed! (two or more positive integers)" << std::endl;
         return (1);
     }
     try
