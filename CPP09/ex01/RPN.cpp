@@ -75,14 +75,18 @@ bool RPN::isValidInt(const std::string & number) const
 	
 	size_t i = 0;
 	size_t len = number.length();
+
 	if (number[i] == '-' || number[i] == '+')
 		i++;
+
 	if (i == len)
 		return (false);
-	for (; i < len; i++) 
+
+	while (i < len)
 	{
 		if (!isdigit(number[i]))
 			return (false);
+		i++;
 	}
 	return (true);
 }
