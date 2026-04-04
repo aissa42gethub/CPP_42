@@ -1,6 +1,4 @@
-
-
-````markdown
+---
 # CPP_42 — 42 School C++ Curriculum
 
 A structured and progressive C++ journey covering fundamental to advanced Object-Oriented Programming concepts using **C++98**.  
